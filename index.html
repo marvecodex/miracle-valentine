@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Miracle ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at center, #1a0000 0%, #000000 70%);
+    color: #fff;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+
+h1 {
+    margin-top: 120px;
+    font-size: 3em;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 80, 120, 0.8),
+                 0 0 20px rgba(255, 80, 120, 0.6);
+}
+
+
+#typedName {
+    font-size: 1.2em;
+    opacity: 0.9;
+}
+
+.buttons {
+    margin-top: 40px;
+    position: relative;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: #ff2e63;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(255,46,99,0.7);
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(255,46,99,1);
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background: #222;
+    color: #aaa;
+    border: 1px solid #444;
+}
+
+
+#loveSection {
+    display: none;
+    padding: 40px;
+    animation: fadeIn 2s ease-in-out;
+    color: #f5f5f5;
+    text-shadow: 0 0 8px rgba(255,255,255,0.3);
+}
+
+
+.gallery img {
+    width: 250px;
+    margin: 15px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(0px);}
+    50% {transform: translateY(-10px);}
+    100% {transform: translateY(0px);}
+}
+
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+/* Falling Flowers */
+.falling {
+    position: fixed;
+    top: -50px;
+    font-size: 24px;
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 9999;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0.9;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<h1 id="question"></h1>
+<p id="typedName"></p>
+
+<div class="buttons">
+    <button id="yesBtn">Yes 😍</button>
+    <button id="noBtn">No 😒</button>
+</div>
+
+<div id="loveSection">
+    <h2>Happy Valentine's Day Miracle 💖</h2>
+
+    <p>
+        Loving you has been the easiest and most beautiful thing
+        that has ever happened to me.<br><br>
+
+        You are my happiness, my peace, and my favorite person.<br>
+        Every moment with you feels like a dream I never want to wake up from.<br><br>
+
+        I love you… always. ❤️
+    </p>
+
+    <div class="gallery">
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+    </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" src="song.mp3" loop></audio>
+
+<script>
+// Typing animation
+const text = "Miracle, Do You Love Me?";
+let i = 0;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("question").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 80);
+    }
+}
+typeWriter();
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const music = document.getElementById("music");
+
+let yesSize = 1;
+
+// When NO is tapped (mobile friendly)
+noBtn.addEventListener("click", function () {
+
+    // Grow YES button
+    yesSize += 0.3;
+    yesBtn.style.transform = `scale(${yesSize})`;
+    yesBtn.style.transition = "0.25s ease";
+
+    // Make NO shake instead of run away
+    noBtn.style.animation = "shake 0.3s";
+    setTimeout(() => noBtn.style.animation = "", 300);
+
+    // Funny evolving text 😄
+    if (yesSize > 1.5) yesBtn.innerHTML = "Are you sure? 😏";
+    if (yesSize > 2) yesBtn.innerHTML = "Just press YES ❤️";
+    if (yesSize > 2.5) yesBtn.innerHTML = "You can't escape love 😌";
+    if (yesSize > 3) yesBtn.innerHTML = "MIRACLE 😂 TAP YES";
+});
+
+// YES clicked
+yesBtn.onclick = function () {
+    document.querySelector(".buttons").style.display = "none";
+    document.getElementById("loveSection").style.display = "block";
+
+    music.play();
+};
+
+// Flower & Heart Rain 🌸❤️
+const emojis = ["🌸","🌹","💖","🌺","💘","🌷","❤️"];
+
+function createFallingEmoji() {
+    const emoji = document.createElement("div");
+    emoji.classList.add("falling");
+    emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+    // Random position
+    emoji.style.left = Math.random() * 100 + "vw";
+
+    // Random speed
+    const duration = Math.random() * 3 + 4;
+    emoji.style.animationDuration = duration + "s";
+
+    // Random size
+    emoji.style.fontSize = Math.random() * 10 + 20 + "px";
+
+    document.body.appendChild(emoji);
+
+    // Remove after animation (keeps site fast)
+    setTimeout(() => {
+        emoji.remove();
+    }, duration * 1000);
+}
+
+// Keep creating them
+setInterval(createFallingEmoji, 300);
+
+</script>
+
+
+</body>
+</html>
